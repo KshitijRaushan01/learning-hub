@@ -1,17 +1,20 @@
-// src/lib/sanity/client.ts
 import { createClient } from '@sanity/client';
-import imageUrlBuilder from '@sanity/image-url';
+import { createImageUrlBuilder } from '@sanity/image-url';
+
+export const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || 'n7y9mpxl';
+export const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || 'production';
+export const apiVersion = '2025-01-01';
 
 export const client = createClient({
-  projectId: 'n7y9mpxl',
-  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || 'production',
+  projectId,
+  dataset,
   useCdn: process.env.NODE_ENV === 'production',
-  apiVersion: '2023-11-21',
+  apiVersion,
   token: process.env.SANITY_API_READ_TOKEN,
 });
 
-export const imageBuilder = imageUrlBuilder(client);
+const imageBuilder = createImageUrlBuilder(client);
 
-export function urlFor(source: any) {
+export function urlFor(source: Parameters<typeof imageBuilder.image>[0]) {
   return imageBuilder.image(source);
 }

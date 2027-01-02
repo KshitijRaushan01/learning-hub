@@ -10,7 +10,7 @@ export default defineType({
       name: 'title',
       title: 'Title',
       type: 'string',
-      required: true,
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'slug',
@@ -20,7 +20,7 @@ export default defineType({
         source: 'title',
         maxLength: 96,
       },
-      required: true,
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'category',
@@ -35,14 +35,14 @@ export default defineType({
           { title: 'JEE', value: 'JEE' },
         ],
       },
-      required: true,
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'duration',
       title: 'Duration',
       type: 'string',
       description: 'e.g., "6 months", "1 year"',
-      required: true,
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'batchMode',
@@ -55,7 +55,7 @@ export default defineType({
           { title: 'Small Batch', value: 'Small Batch' },
         ],
       },
-      required: true,
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'keyHighlights',

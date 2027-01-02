@@ -10,7 +10,7 @@ export default defineType({
       name: 'name',
       title: 'Full Name',
       type: 'string',
-      required: true,
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'photo',
@@ -19,7 +19,7 @@ export default defineType({
       options: {
         hotspot: true,
       },
-      required: true,
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'designation',
@@ -52,7 +52,7 @@ export default defineType({
       title: 'Experience Years',
       type: 'number',
       initialValue: 0,
-      min: 0,
+      validation: (rule) => rule.min(0),
     }),
     defineField({
       name: 'qualification',

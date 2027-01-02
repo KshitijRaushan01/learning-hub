@@ -23,7 +23,15 @@ export default function BentoProofHub({ featuredVideo, heroStats, facultyAvatars
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border-hairline rounded-2xl overflow-hidden">
         {/* Featured video — spans 2 columns */}
-        <div className="md:col-span-2 md:row-span-2 bg-card relative min-h-[280px]">
+        <div className="md:col-span-2 md:row-span-2 bg-brand-navy relative min-h-[280px] overflow-hidden">
+          {featuredVideo?.thumbnail && (
+            <img
+              src={featuredVideo.thumbnail}
+              alt={featuredVideo.studentName}
+              className="absolute inset-0 w-full h-full object-cover object-top"
+            />
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
           <div className="absolute inset-0 flex items-center justify-center">
             <button
               type="button"

@@ -3,12 +3,21 @@
 
 import Link from 'next/link';
 import { ArrowRight, Sparkles } from 'lucide-react';
+import type { HeroStat } from '@/lib/sanity/seed';
 
 type Props = {
   announcementBadge?: string;
+  heroStats?: HeroStat[];
 };
 
-export default function HeroSection({ announcementBadge }: Props) {
+const DEFAULT_STATS: HeroStat[] = [
+  { value: '95%+', label: 'pass rate across batches' },
+  { value: '12+', label: 'years of coaching' },
+  { value: '1:12', label: 'maximum batch size' },
+];
+
+export default function HeroSection({ announcementBadge, heroStats }: Props) {
+  const stats = heroStats?.length ? heroStats : DEFAULT_STATS;
   return (
     <section className="relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-16 sm:pb-24">
@@ -55,18 +64,12 @@ export default function HeroSection({ announcementBadge }: Props) {
                 By the numbers
               </p>
               <dl className="space-y-4">
-                <div className="flex items-baseline gap-3">
-                  <dt className="text-4xl font-bold font-heading text-text-primary tabular-nums">95%+</dt>
-                  <dd className="text-sm text-text-secondary">pass rate across batches</dd>
-                </div>
-                <div className="flex items-baseline gap-3">
-                  <dt className="text-4xl font-bold font-heading text-text-primary tabular-nums">12+</dt>
-                  <dd className="text-sm text-text-secondary">years of coaching</dd>
-                </div>
-                <div className="flex items-baseline gap-3">
-                  <dt className="text-4xl font-bold font-heading text-text-primary tabular-nums">1:12</dt>
-                  <dd className="text-sm text-text-secondary">maximum batch size</dd>
-                </div>
+                {stats.slice(0, 3).map((stat, i) => (
+                  <div key={i} className="flex items-baseline gap-3">
+                    <dt className="text-4xl font-bold font-heading text-text-primary tabular-nums">{stat.value}</dt>
+                    <dd className="text-sm text-text-secondary">{stat.label}</dd>
+                  </div>
+                ))}
               </dl>
             </div>
           </div>

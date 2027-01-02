@@ -4,11 +4,12 @@ import {visionTool} from '@sanity/vision'
 import {schemaTypes} from './schemaTypes'
 
 export default defineConfig({
-  name: 'Learning HUB Studio',
+  name: 'learning-hub-studio',
   title: 'Learning HUB',
 
-  projectId: 'n7y9mpxl',
-  dataset: 'production',
+  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || 'n7y9mpxl',
+  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || 'production',
+  basePath: '/studio',
 
   plugins: [structureTool(), visionTool()],
 

@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import MobileStickyDock from "@/components/layout/MobileStickyDock";
 import Footer from "@/components/layout/Footer";
+import { getSiteSettings } from "@/lib/sanity/fetch";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://learninghub.example.com"),
@@ -34,16 +35,25 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const siteSettings = await getSiteSettings();
   return (
     <html lang="en" className="scroll-smooth">
       <body className="min-h-full flex flex-col bg-surface font-body text-text-primary antialiased">
-        <Navbar />
+        <Navbar brandName={siteSettings.brandName} phoneNumber={siteSettings.phoneNumber} />
         <main className="flex-1">{children}</main>
-        <MobileStickyDock />
-        <Footer />
+        <MobileStickyDock
+          phoneNumber={siteSettings.phoneNumber}
+          whatsappNumber={siteSettings.whatsappNumber}
+        />
+        <Footer
+          brandName={siteSettings.brandName}
+          phoneNumber={siteSettings.phoneNumber}
+          address={siteSettings.address}
+          googleMapsLink={siteSettings.googleMapsLink}
+        />
       </body>
     </html>
   );

@@ -12,16 +12,17 @@ const NAV_LINKS = [
   { href: '/about', label: 'About' },
 ];
 
-export default function Navbar() {
+export default function Navbar({ brandName = 'Learning HUB', phoneNumber = '+91 612 400 1122' }: { brandName?: string; phoneNumber?: string }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const telHref = `tel:${phoneNumber.replace(/\s+/g, '')}`;
 
   return (
     <header className="sticky top-0 z-50 bg-surface border-b border-hairline">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <Link href="/" className="flex items-center gap-2" aria-label="Learning HUB home">
+          <Link href="/" className="flex items-center gap-2" aria-label={`${brandName} home`}>
             <span className="text-xl font-bold font-heading tracking-tight text-text-primary">
-              Learning HUB
+              {brandName}
             </span>
           </Link>
 
@@ -39,7 +40,7 @@ export default function Navbar() {
 
           <div className="hidden md:flex items-center gap-3">
             <a
-              href="tel:+916124001122"
+              href={telHref}
               className="inline-flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors"
               aria-label="Call us"
             >
@@ -81,7 +82,7 @@ export default function Navbar() {
               </Link>
             ))}
             <a
-              href="tel:+916124001122"
+              href={telHref}
               className="px-3 py-3 rounded-xl text-base font-medium text-text-primary hover:bg-surface transition-colors min-h-11"
             >
               Call Us

@@ -10,7 +10,7 @@ export default defineType({
       name: 'studentName',
       title: 'Student Name',
       type: 'string',
-      required: true,
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'examStream',
@@ -25,14 +25,14 @@ export default defineType({
           { title: 'JEE', value: 'JEE' },
         ],
       },
-      required: true,
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'achievement',
       title: 'Achievement',
       type: 'string',
       description: 'e.g., "96.4% in Class 12", "NEET 685/720", "SBI PO Selected"',
-      required: true,
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'mediaType',
@@ -45,7 +45,7 @@ export default defineType({
         ],
         layout: 'radio',
       },
-      required: true,
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'videoUrl',
